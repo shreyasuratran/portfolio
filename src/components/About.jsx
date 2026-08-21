@@ -3,6 +3,16 @@ import { useState, useEffect } from "react";
 
 const timeline = [
   {
+    company: "Roblox",
+    role: "Product Management Intern",
+    duration: "May 2026 – Aug 2026 · San Mateo, CA",
+    details: [
+      "Led 0→1 strategy and PRD development for an AI platform serving 3,000+ employees, taking V0 from concept to staging.",
+      "Drove execution across engineering, design, and agent teams, aligning integrations, ownership, dependencies, and rollout criteria.",
+      "Built an AI agent evaluation and telemetry framework, defining success metrics and guardrails to guide rollout and future routing."
+    ],
+  },
+  {
     company: "Capital One",
     role: "Software Engineering Intern",
     duration: "Jun 2025 – Aug 2025",
@@ -15,15 +25,22 @@ const timeline = [
   {
     company: "Texas Convergent",
     role: "Member",
-    duration: "Jan 2024 – Present",
+    duration: "Jan 2024 – Present · Austin, TX",
     details: ["Collaborated on technical projects and partnerships."],
     subroles: [
       {
-        role: "Partnerships Chair",
-        duration: "Jun 2025 – Present",
+        role: "Incoming Product Lead – Build Teams",
+        duration: "Aug 2026",
         details: [
-          "Led sponsorship outreach with startups and student organizations.",
-          "Expanded technical opportunities for members."
+          "Leading product direction for student build teams shipping semester-long projects."
+        ],
+      },
+      {
+        role: "Partnerships Chair",
+        duration: "Jun 2025 – May 2026",
+        details: [
+          "Secured sponsorship funding to support 8 product teams, partnering with companies including Roblox and Reddit.",
+          "Led external partnerships strategy, enabling student teams to access industry mentors, resources, and real-world project opportunities."
         ]
       },
       {
@@ -60,6 +77,27 @@ const timeline = [
       "Raised $35,000 pre-seed funding ($1.75M valuation).",
       "Developed dual-sensor alcohol detection technology.",
       "Led product strategy and stakeholder engagement."
+    ],
+  },
+  {
+    company: "YASPE",
+    role: "Research Assistant",
+    duration: "Jan 2026 – Present · Austin, TX",
+    details: [
+      "Built a high-performance C++ stream processing engine (Yet Another Stream Processing Engine) to reduce JVM overhead in systems like Flink and Spark.",
+      "Developed a custom window manager with sliding and tumbling time-based windows, enabling incremental aggregation.",
+      "Implemented per-key windowing and pluggable aggregations to support concurrent queries and real-time stream processing.",
+      "Designed buffer-aware window execution to minimize memory duplication and improve runtime efficiency."
+    ],
+  },
+  {
+    company: "Pitch to Prototype",
+    role: "Teaching Assistant",
+    duration: "Jan 2026 – Present · UT Austin @ Capital Factory",
+    details: [
+      "Mentored students in a fast-paced “vibe coding” course, guiding rapid MVP builds through aggressive prototyping and iteration.",
+      "Guided students to design low-code, AI-driven workflows, prioritizing usability and rapid iteration over rigid architecture.",
+      "Assessed student MVPs, delivering structured feedback on feature prioritization, usability, and technical tradeoffs."
     ],
   },
   {

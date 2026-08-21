@@ -65,7 +65,7 @@ export default function Resume() {
           {/* Actions */}
           <div className="flex items-center gap-4">
             <a
-              href="/Shreya_Suratran_Resume.pdf"
+              href={`${import.meta.env.BASE_URL}Shreya_Suratran_Resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-2 rounded-md text-sm font-medium
@@ -76,7 +76,7 @@ export default function Resume() {
               View
             </a>
             <a
-              href="/Shreya_Suratran_Resume.pdf"
+              href={`${import.meta.env.BASE_URL}Shreya_Suratran_Resume.pdf`}
               download
               className="px-5 py-2 rounded-md text-sm font-medium
                          bg-gray-200 text-gray-900 hover:bg-gray-300
