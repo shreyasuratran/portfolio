@@ -34,7 +34,7 @@ export const work = [
     id: 'touchdrive',
     company: 'TouchDrive',
     role: 'Founder and Chief Scientific Officer',
-    dates: 'May 2023 – Present', // TODO(Shreya): confirm status (spec frames it as a founder retrospective)
+    dates: 'May 2023 – May 2026', // End month approximate ("beginning of summer 2026")
     location: 'Dallas, TX',
     capability: 'Zero to one building, fundraising, customer discovery',
     accent: '#F5B544',
@@ -110,7 +110,7 @@ export const research = [
     name: 'Virostko Lab',
     short: 'Virostko Lab',
     role: 'Research Assistant',
-    dates: null, // TODO(Shreya): resume says "Sep 2024 – Aug 2024"; confirm before showing dates
+    dates: 'Aug 2024 – Dec 2024', // Per Shreya; resume PDF says "Sep 2024 – Aug 2024"
     location: 'Austin, TX',
     bullets: [
       'Queried research databases via APIs and conducted statistical analysis in R to uncover trends and disparities in cancer imaging data',
