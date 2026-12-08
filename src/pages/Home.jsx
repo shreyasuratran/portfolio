@@ -1,7 +1,6 @@
 import SiteHeader from '../components/SiteHeader.jsx';
 import SiteFooter from '../components/SiteFooter.jsx';
 import Hero from '../sections/Hero.jsx';
-import Highlights from '../sections/Highlights.jsx';
 import Work from '../sections/Work.jsx';
 import Projects from '../sections/Projects.jsx';
 import Research from '../sections/Research.jsx';
@@ -21,7 +20,6 @@ export default function Home() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <Highlights />
         <Work />
         <Projects />
         <Research />

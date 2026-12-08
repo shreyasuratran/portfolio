@@ -33,28 +33,16 @@ export const navLinks = [
 // Section labels and titles, in page order. `emphasis` is the word set in
 // Instrument Serif italic; it must appear in `title`.
 export const sections = {
-  highlights: { id: 'highlights', label: '01 / About', title: 'A few numbers', emphasis: 'numbers' },
-  work: { id: 'work', label: '02 / Work', title: 'Where I have worked', emphasis: 'worked' },
-  projects: { id: 'projects', label: '03 / Projects', title: 'Things I have built', emphasis: 'built' },
-  research: { id: 'research', label: '04 / Research', title: 'Research', emphasis: 'Research' },
-  teaching: { id: 'teaching', label: '05 / Teaching', title: 'Teaching and leadership', emphasis: 'leadership' },
+  work: { id: 'work', label: '01 / Work', title: 'Where I have worked', emphasis: 'worked' },
+  projects: { id: 'projects', label: '02 / Projects', title: 'Things I have built', emphasis: 'built' },
+  research: { id: 'research', label: '03 / Research', title: 'Research', emphasis: 'Research' },
+  teaching: { id: 'teaching', label: '04 / Teaching', title: 'Teaching and leadership', emphasis: 'leadership' },
   wins: { id: 'wins', label: null, title: 'Wins', emphasis: null },
-  skills: { id: 'skills', label: '06 / Skills', title: 'What I can do', emphasis: 'do' },
-  thinking: { id: 'thinking', label: '07 / How I Think', title: 'How I think', emphasis: 'think' },
-  outside: { id: 'outside', label: '08 / Outside work', title: 'Outside work', emphasis: 'Outside' },
-  contact: { id: 'contact', label: '09 / Contact', title: "Let's build something.", emphasis: 'something.' },
+  skills: { id: 'skills', label: '05 / Skills', title: 'What I can do', emphasis: 'do' },
+  thinking: { id: 'thinking', label: '06 / How I Think', title: 'How I think', emphasis: 'think' },
+  outside: { id: 'outside', label: '07 / Outside work', title: 'Outside work', emphasis: 'Outside' },
+  contact: { id: 'contact', label: '08 / Contact', title: "Let's build something.", emphasis: 'something.' },
 };
-
-// Bento tiles in the Highlights section.
-// TODO(Shreya): confirm the 556 tests and 30 students figures before launch.
-export const highlights = [
-  { value: 35, prefix: '$', suffix: 'K', label: 'Pre-seed raised at a $1.75M valuation', source: 'TouchDrive' },
-  { value: 3000, suffix: '+', label: 'Employees served by the AI platform I took from concept to staging', source: 'Roblox' },
-  { value: 8, label: 'Product teams funded through ~$2K in sponsorships', source: 'Texas Convergent' },
-  { value: 65, suffix: '%', label: 'AWS cost reduction', source: 'Texas Convergent' },
-  { value: 556, label: 'Automated tests behind a three-way design merge', source: 'Branchboard' },
-  { value: 30, label: 'Students graded as a teaching assistant', source: 'Pitch to Prototype' },
-];
 
 export const marquee = ['AI agents', 'Systems', 'Product', 'Design', 'Teaching', 'Zero-to-one'];
 
