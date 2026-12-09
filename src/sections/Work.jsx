@@ -5,7 +5,7 @@ import { recognition, sections } from '../data/profile.js';
 export default function Work() {
   const s = sections.work;
   return (
-    <section id="work" aria-labelledby="work-title" className="section pt-[clamp(4rem,8vw,7rem)]">
+    <section id="work" aria-labelledby="work-title" className="pb-[clamp(4rem,8vw,6rem)] pt-[clamp(4rem,8vw,7rem)]">
       <div className="wrap">
         <Reveal as="header" className="mb-16 grid gap-6 md:mb-24 md:grid-cols-12">
           <h2 id="work-title" className="text-section md:col-span-5">

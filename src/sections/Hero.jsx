@@ -87,7 +87,6 @@ export default function Hero() {
         <div ref={copy} className="pointer-events-none relative flex h-full items-end pb-[12svh] md:items-center md:pb-0">
           <div className="wrap">
             <div className="pointer-events-auto max-w-[40rem]">
-              <p className="kicker mb-6">{profile.eyebrow}</p>
               <h1 id="hero-title" className="text-hero font-display">
                 Shreya
                 <br />
