@@ -1,13 +1,36 @@
-import { Route, Routes } from 'react-router-dom';
+import { Suspense, lazy, useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import Home from '../pages/Home.jsx';
 import NotFound from '../pages/NotFound.jsx';
 
-// Lab, case study, and article routes arrive in phase 7.
+// The café (3D scene + restaurant data) loads only when visited.
+const Cafe = lazy(() => import('../pages/Cafe.jsx'));
+
+function ScrollReset() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function AppRoutes() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <ScrollReset />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route
+          path="/cafe"
+          element={
+            <Suspense fallback={<div className="min-h-[100svh] bg-cream" aria-busy="true" />}>
+              <Cafe />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }

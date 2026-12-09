@@ -1,60 +1,49 @@
-import Section, { PhaseNote } from '../components/Section.jsx';
+import { FiArrowUpRight } from 'react-icons/fi';
+import Reveal from '../components/Reveal.jsx';
 import { sections } from '../data/profile.js';
 import { projects } from '../data/projects.js';
 
 export default function Projects() {
-  const main = projects.filter((p) => !p.earlier);
-  const earlier = projects.filter((p) => p.earlier);
+  const s = sections.projects;
   return (
-    <Section section={sections.projects}>
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {main.map((p) => (
-          <li key={p.slug} className={p.flagship ? 'md:col-span-2' : ''}>
-            <ProjectCard project={p} />
-          </li>
-        ))}
-      </ul>
-      <h3 className="label mb-4 mt-12">Earlier builds</h3>
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {earlier.map((p) => (
-          <li key={p.slug}>
-            <ProjectCard project={p} />
-          </li>
-        ))}
-      </ul>
-      <PhaseNote phase={4}>Horizontal scroll with tilt cards and live demo previews.</PhaseNote>
-    </Section>
-  );
-}
-
-function ProjectCard({ project }) {
-  const { live, repo } = project.links;
-  return (
-    <article className="glass flex h-full flex-col p-6 md:p-8">
-      <span className="chip self-start">{project.status}</span>
-      <h4 className="mt-5 text-2xl md:text-3xl">{project.title}</h4>
-      <p className="mt-3 text-muted">{project.description}</p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        {project.tags.map((t) => (
-          <li key={t} className="chip">
-            {t}
-          </li>
-        ))}
-      </ul>
-      {(live || repo) && (
-        <p className="mt-auto flex gap-5 pt-6 text-sm font-medium">
-          {live && (
-            <a href={live} target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:underline">
-              Live
-            </a>
-          )}
-          {repo && (
-            <a href={repo} target="_blank" rel="noopener noreferrer" className="text-accent-soft hover:underline">
-              GitHub
-            </a>
-          )}
-        </p>
-      )}
-    </article>
+    <section id="projects" aria-labelledby="projects-title" className="section bg-paper">
+      <div className="wrap">
+        <Reveal as="header" className="mb-14 grid gap-6 md:mb-20 md:grid-cols-12">
+          <h2 id="projects-title" className="text-section md:col-span-5">
+            {s.title}
+          </h2>
+          <p className="max-w-[30rem] self-end font-display text-[clamp(1.25rem,2vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-graphite md:col-span-6 md:col-start-7">
+            {s.lead}
+          </p>
+        </Reveal>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.slug} className="border-t border-rule last:border-b">
+              <Reveal className="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-10 md:py-10">
+                <h3 className="text-[clamp(1.75rem,3vw,2.5rem)] transition-transform duration-500 ease-out group-hover:translate-x-1.5 md:col-span-4">
+                  {p.title}
+                </h3>
+                <div className="md:col-span-6">
+                  <p className="text-graphite">{p.description}</p>
+                  <p className="mt-2 text-sm text-muted">{p.tags.join(' · ')}</p>
+                </div>
+                <p className="flex gap-5 text-sm font-medium md:col-span-2 md:justify-end">
+                  {p.links.live && (
+                    <a className="link inline-flex items-center gap-1" href={p.links.live} target="_blank" rel="noopener noreferrer">
+                      Live <FiArrowUpRight aria-hidden />
+                    </a>
+                  )}
+                  {p.links.repo && (
+                    <a className="link inline-flex items-center gap-1" href={p.links.repo} target="_blank" rel="noopener noreferrer">
+                      Code <FiArrowUpRight aria-hidden />
+                    </a>
+                  )}
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -1,40 +1,28 @@
-// Design tokens live as CSS variables in src/styles/index.css; this maps them
-// into Tailwind utilities. Dark only at launch.
+// Tokens live as CSS variables in src/styles/index.css; mapped here.
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `var(--${name})`;
+
 export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
-      colors: {
-        bg: 'var(--bg)',
-        surface: 'var(--surface)',
-        border: 'var(--border)',
-        text: 'var(--text)',
-        muted: 'var(--muted)',
-        accent: { DEFAULT: 'var(--accent)', soft: 'var(--accent-soft)' },
-        warm: 'var(--warm)',
-        brick: {
-          violet: 'var(--brick-violet)',
-          amber: 'var(--brick-amber)',
-          coral: 'var(--brick-coral)',
-          cyan: 'var(--brick-cyan)',
-        },
-      },
+      colors: Object.fromEntries(
+        [
+          'ivory', 'paper', 'stone', 'rule', 'charcoal', 'graphite', 'muted', 'blue',
+          'blue-soft', 'night', 'night-muted', 'cream', 'oak', 'walnut', 'sage', 'olive', 'espresso',
+        ].map((n) => [n, v(n)]),
+      ),
       fontFamily: {
-        display: 'var(--font-display)',
-        sans: 'var(--font-body)',
-        serif: 'var(--font-serif)',
-        mono: 'var(--font-mono)',
+        display: v('font-display'),
+        sans: v('font-body'),
+        serif: v('font-serif'),
       },
       fontSize: {
-        hero: ['var(--size-hero)', { lineHeight: '0.92', letterSpacing: '-0.04em' }],
-        section: ['var(--size-section)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
-        label: ['0.75rem', { lineHeight: '1', letterSpacing: '0.12em' }],
+        hero: [v('size-hero'), { lineHeight: '0.9', letterSpacing: '-0.045em' }],
+        section: [v('size-section'), { lineHeight: '0.98', letterSpacing: '-0.04em' }],
       },
-      maxWidth: { content: 'var(--content-width)' },
-      borderRadius: { card: 'var(--radius-card)' },
-      transitionTimingFunction: { out: 'var(--ease-out)' },
-      transitionDuration: { hover: '200ms' },
+      maxWidth: { content: v('content-width') },
+      transitionTimingFunction: { out: v('ease-out'), 'in-out': v('ease-in-out') },
     },
   },
   plugins: [],

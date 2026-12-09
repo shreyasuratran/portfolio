@@ -1,12 +1,18 @@
+import { MotionConfig } from 'framer-motion';
 import { HashRouter } from 'react-router-dom';
+import { LenisProvider } from '../hooks/useLenis.jsx';
 import AppRoutes from './routes.jsx';
 
 // HashRouter: GitHub Pages has no SPA fallback, so deep links would 404 with
-// BrowserRouter. Routes: /, /#/lab, /#/work/:slug, /#/thinking/:slug.
+// BrowserRouter. Routes: /, /#/cafe.
 export default function App() {
   return (
     <HashRouter>
-      <AppRoutes />
+      <MotionConfig reducedMotion="user">
+        <LenisProvider>
+          <AppRoutes />
+        </LenisProvider>
+      </MotionConfig>
     </HashRouter>
   );
 }

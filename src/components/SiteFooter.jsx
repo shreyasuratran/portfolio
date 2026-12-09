@@ -1,11 +1,8 @@
-import { footer } from '../data/profile.js';
-
-// Coffee counter arrives in phase 6.
-export default function SiteFooter() {
+export default function SiteFooter({ className = '' }) {
   return (
-    <footer className="border-t border-border py-10">
-      <div className="container-content flex flex-col gap-2 text-sm text-muted md:flex-row md:justify-between">
-        <p>{footer.builtWith}</p>
+    <footer className={`py-10 text-sm ${className}`}>
+      <div className="wrap flex flex-col gap-2 md:flex-row md:justify-between">
+        <p>Built with React and three.js.</p>
         <p>© {new Date().getFullYear()} Shreya Suratran</p>
       </div>
     </footer>
