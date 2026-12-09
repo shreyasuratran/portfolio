@@ -1,12 +1,10 @@
 // Site-wide copy. Edit text here; components read from this file.
-// Anything marked TODO is for Shreya to write.
 
 const base = import.meta.env.BASE_URL;
 
 export const profile = {
   name: 'Shreya Suratran',
-  initials: 'SS',
-  eyebrow: 'CS at UT Austin / Product / Engineering / AI',
+  eyebrow: 'Computer Science at UT Austin',
   homepageLine:
     'I like figuring out what should be built, how it should work, and then actually building it.',
   intro:
@@ -16,57 +14,31 @@ export const profile = {
   links: {
     linkedin: 'https://linkedin.com/in/shreya-suratran',
     github: 'https://github.com/shreyasuratran',
-    repo: 'https://github.com/shreyasuratran/portfolio',
   },
   // Never add a phone number anywhere on the site.
 };
 
-// Floating nav pill: five links plus the Resume button.
+// Primary navigation. `id` scrolls within the home page; `to` is a route.
 export const navLinks = [
   { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
-  { id: 'research', label: 'Research' },
-  { id: 'thinking', label: 'Thinking' },
   { id: 'contact', label: 'Contact' },
+  { to: '/cafe', label: 'Café' },
 ];
 
-// Section labels and titles, in page order. `emphasis` is the word set in
-// Instrument Serif italic; it must appear in `title`.
 export const sections = {
-  work: { id: 'work', label: '01 / Work', title: 'Where I have worked', emphasis: 'worked' },
-  projects: { id: 'projects', label: '02 / Projects', title: 'Things I have built', emphasis: 'built' },
-  research: { id: 'research', label: '03 / Research', title: 'Research', emphasis: 'Research' },
-  teaching: { id: 'teaching', label: '04 / Teaching', title: 'Teaching and leadership', emphasis: 'leadership' },
-  wins: { id: 'wins', label: null, title: 'Wins', emphasis: null },
-  skills: { id: 'skills', label: '05 / Skills', title: 'What I can do', emphasis: 'do' },
-  thinking: { id: 'thinking', label: '06 / How I Think', title: 'How I think', emphasis: 'think' },
-  outside: { id: 'outside', label: '07 / Outside work', title: 'Outside work', emphasis: 'Outside' },
-  contact: { id: 'contact', label: '08 / Contact', title: "Let's build something.", emphasis: 'something.' },
+  work: { id: 'work', title: 'Work', lead: 'Product, engineering, a company of my own, research, and teaching.' },
+  projects: { id: 'projects', title: 'Projects', lead: 'Things I built on my own time.' },
+  contact: { id: 'contact', title: "Let's build something." },
+  cafeTeaser: { title: 'Enough about work.', emphasis: 'Hungry?' },
 };
 
-export const marquee = ['AI agents', 'Systems', 'Product', 'Design', 'Teaching', 'Zero-to-one'];
-
-// Outside work section.
-export const currently = {
-  building: 'TODO(Shreya): what you are building right now',
-  reading: 'TODO(Shreya): what you are reading',
-  learning: 'TODO(Shreya): what you are learning',
-};
-
-// Small hover tiles. Interests come from the resume; the one-liners are TODO.
-export const interests = [
-  { id: 'coffee', title: 'Coffee', line: 'TODO(Shreya): one line' },
-  { id: 'cooking', title: 'Cooking', line: 'TODO(Shreya): one line' },
-  { id: 'lego', title: 'LEGO', line: 'TODO(Shreya): one line' },
-  { id: 'taekwondo', title: 'Tae Kwon Do', line: 'TODO(Shreya): one line' },
-  { id: 'office', title: 'The Office', line: 'TODO(Shreya): one line' },
+export const recognition = [
+  'Capital One Technology Summit Hack-a-Thon, 1st place (Aug 2024)',
+  'Business Professionals of America National Competition, 1st place, Podcast Production Team (Apr 2023)',
+  'National Merit Finalist (2022)',
+  'Kendra Scott FoundHER, through TouchDrive',
 ];
-
-// Footer.
-export const footer = {
-  builtWith: 'Built with React and three.js.',
-  coffeeLabel: 'Cups of coffee while building this site:',
-};
 
 export const notFound = {
   title: 'Page not found.',
