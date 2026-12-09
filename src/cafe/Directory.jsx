@@ -3,9 +3,15 @@ import { FiArrowUpRight } from 'react-icons/fi';
 import { PRICE_LABEL, categories, cityLabel, countries, cuisines, filterRestaurants, restaurants } from './data.js';
 
 const initial = { q: '', category: '', country: '', city: '', cuisine: '', price: '', minScore: 0, sort: 'rank' };
-const PAGE = 30;
+const PAGE = 40;
+const SORTS = [
+  { value: 'rank', label: 'my ranking' },
+  { value: 'score', label: 'score' },
+  { value: 'name', label: 'name' },
+];
 
-// The complete directory as plain, accessible HTML. Works without WebGL.
+// The complete directory as plain, accessible HTML, set like a printed menu.
+// Works without WebGL.
 export default function Directory() {
   const [f, setF] = useState(initial);
   const [shown, setShown] = useState(PAGE);
@@ -17,124 +23,160 @@ export default function Directory() {
     [f.country],
   );
 
-  const set = (k) => (e) => {
-    const v = e.target.type === 'range' ? Number(e.target.value) : e.target.value;
+  const update = (k, v) => {
     setF((prev) => ({ ...prev, [k]: v, ...(k === 'country' ? { city: '' } : {}) }));
     setShown(PAGE);
   };
+  const set = (k) => (e) => update(k, e.target.type === 'range' ? Number(e.target.value) : e.target.value);
+  const active = JSON.stringify({ ...f, sort: 'rank' }) !== JSON.stringify(initial);
 
-  const field = 'h-11 w-full rounded-lg border border-espresso/15 bg-paper px-3 text-[15px] text-espresso focus:border-espresso/40';
-  const active = JSON.stringify(f) !== JSON.stringify(initial);
+  // Under "my ranking", group by category like sections of a menu.
+  const visible = results.slice(0, shown);
+  const groups =
+    f.sort === 'rank'
+      ? categories.map((c) => [c, visible.filter((r) => r.category === c)]).filter(([, l]) => l.length)
+      : [[null, visible]];
 
   return (
-    <section id="directory" aria-labelledby="directory-title" className="scroll-mt-20 bg-paper py-[clamp(4rem,9vw,8rem)] text-espresso">
-      <div className="wrap">
-        <header className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-olive">The table menu</p>
-            <h2 id="directory-title" className="mt-2 text-[clamp(2.5rem,5vw,4.5rem)]">
-              Every place, <span className="serif">ranked</span>
-            </h2>
-          </div>
-          <p className="max-w-sm text-espresso/70">Search by name, city, or cuisine, or narrow it down with the filters.</p>
+    <section id="directory" aria-labelledby="directory-title" className="scroll-mt-16 bg-c-paper py-[clamp(4.5rem,9vw,8rem)] text-c-ink">
+      <div className="wrap max-w-[64rem]">
+        <header className="text-center">
+          <h2 id="directory-title" className="font-serif text-[clamp(2.75rem,6vw,4.75rem)] font-normal leading-none tracking-[-0.015em]">
+            The table menu
+          </h2>
+          <p className="serif mt-3 text-xl text-c-sub">Every place I have ranked, best first.</p>
         </header>
 
-        <form role="search" onSubmit={(e) => e.preventDefault()} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="sm:col-span-2">
+        <form role="search" onSubmit={(e) => e.preventDefault()} className="mt-14">
+          <label className="block">
             <span className="sr-only">Search</span>
-            <input type="search" value={f.q} onChange={set('q')} placeholder="Search places, cities, cuisines" className={field} />
+            <input
+              type="search"
+              value={f.q}
+              onChange={set('q')}
+              placeholder="Search by name, city, or cuisine"
+              className="c-field h-14 font-serif text-[1.6rem] placeholder:italic placeholder:text-c-sub"
+            />
           </label>
-          <Select label="Category" value={f.category} onChange={set('category')} options={categories} cls={field} />
-          <Select label="Cuisine" value={f.cuisine} onChange={set('cuisine')} options={cuisines} cls={field} />
-          <Select label="Country" value={f.country} onChange={set('country')} options={countries} cls={field} />
-          <Select label="City" value={f.city} onChange={set('city')} options={cityOptions} cls={field} />
-          <Select
-            label="Price"
-            value={f.price}
-            onChange={set('price')}
-            options={[1, 2, 3, 4].map((p) => ({ value: String(p), label: PRICE_LABEL[p] }))}
-            cls={field}
-          />
-          <Select
-            label="Sort"
-            value={f.sort}
-            onChange={set('sort')}
-            all={false}
-            options={[
-              { value: 'rank', label: 'Sort: my ranking' },
-              { value: 'score', label: 'Sort: score' },
-              { value: 'name', label: 'Sort: name' },
-            ]}
-            cls={field}
-          />
-          <label className="flex items-center gap-3 sm:col-span-2 lg:col-span-3">
-            <span className="shrink-0 text-sm text-espresso/75">
-              Score at least <strong className="tabular-nums">{f.minScore.toFixed(1)}</strong>
-            </span>
-            <input type="range" min="0" max="10" step="0.5" value={f.minScore} onChange={set('minScore')} className="w-full accent-[var(--olive)]" />
-          </label>
-          <button
-            type="button"
-            disabled={!active}
-            onClick={() => {
-              setF(initial);
-              setShown(PAGE);
-            }}
-            className="h-11 rounded-lg text-sm font-medium underline-offset-4 hover:underline disabled:opacity-40"
-          >
-            Clear filters
-          </button>
+
+          <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-5">
+            <Select label="Category" value={f.category} onChange={set('category')} options={categories} />
+            <Select label="Cuisine" value={f.cuisine} onChange={set('cuisine')} options={cuisines} />
+            <Select label="Country" value={f.country} onChange={set('country')} options={countries} />
+            <Select label="City" value={f.city} onChange={set('city')} options={cityOptions} />
+            <Select
+              label="Price"
+              value={f.price}
+              onChange={set('price')}
+              options={[1, 2, 3, 4].map((p) => ({ value: String(p), label: PRICE_LABEL[p] }))}
+            />
+          </div>
+
+          <div className="mt-6 grid items-center gap-x-10 gap-y-4 md:grid-cols-[1fr_auto]">
+            <label className="flex items-center gap-4">
+              <span className="shrink-0 text-[0.9375rem] text-c-sub">
+                Score <span className="font-serif text-lg text-c-ink tabular-nums">{f.minScore.toFixed(1)}</span> and up
+              </span>
+              <input type="range" min="0" max="10" step="0.5" value={f.minScore} onChange={set('minScore')} className="c-range" />
+            </label>
+            <fieldset className="flex items-center gap-1 text-[0.9375rem]">
+              <legend className="sr-only">Sort by</legend>
+              <span className="mr-2 text-c-sub" aria-hidden>
+                Sort by
+              </span>
+              {SORTS.map((s) => (
+                <label key={s.value} className="cursor-pointer">
+                  <input type="radio" name="sort" value={s.value} checked={f.sort === s.value} onChange={set('sort')} className="peer sr-only" />
+                  <span className="block min-h-[44px] border-b border-transparent px-2 py-2.5 text-c-sub transition-colors hover:text-c-ink peer-checked:serif peer-checked:border-c-brown peer-checked:text-[1.075rem] peer-checked:text-c-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-c-ink">
+                    {s.label}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
         </form>
 
-        <p className="mt-8 text-sm text-espresso/70" aria-live="polite">
-          {results.length} {results.length === 1 ? 'place' : 'places'}
-        </p>
+        <div className="mt-10 flex items-baseline justify-between border-b border-c-rule pb-3">
+          <p className="serif text-lg text-c-sub" aria-live="polite">
+            {results.length} {results.length === 1 ? 'place' : 'places'}
+          </p>
+          {active && (
+            <button
+              type="button"
+              onClick={() => {
+                setF((prev) => ({ ...initial, sort: prev.sort }));
+                setShown(PAGE);
+              }}
+              className="link min-h-[44px] text-[0.9375rem] text-c-ink"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
 
-        <ul className="mt-3 border-t border-espresso/10">
-          {results.slice(0, shown).map((r) => (
-            <li key={r.id} className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-b border-espresso/10 py-4 md:grid-cols-[3rem_1.4fr_1fr_4rem_3.5rem] md:items-baseline">
-              <span className="hidden text-sm tabular-nums text-olive md:block" title={`#${r.rank} in ${r.category}`}>
-                #{r.rank}
-              </span>
-              <span>
-                <span className="font-display text-lg font-semibold tracking-[-0.015em]">
-                  {r.website ? (
-                    <a className="link" href={r.website} target="_blank" rel="noopener noreferrer">
-                      {r.name}
-                      <FiArrowUpRight aria-hidden className="ml-0.5 inline text-sm opacity-50" />
-                    </a>
-                  ) : (
-                    r.name
-                  )}
-                </span>
-                <span className="block text-sm text-espresso/65">{[r.neighborhood, cityLabel(r), r.country].filter(Boolean).join(' · ')}</span>
-              </span>
-              <span className="order-last col-span-2 text-sm text-espresso/75 md:order-none md:col-span-1">
-                {r.category} · {r.cuisines.slice(0, 3).join(', ') || '—'}
-              </span>
-              <span className="hidden text-sm text-espresso/65 md:block">{PRICE_LABEL[r.price] ?? ''}</span>
-              <span className="row-start-1 text-right font-display text-lg font-semibold tabular-nums md:row-auto">
-                {r.score.toFixed(1)}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {groups.map(([cat, rows]) => (
+          <div key={cat ?? 'all'} className={cat ? 'mt-12' : 'mt-4'}>
+            {cat && (
+              <h3 className="c-ornament mb-4 font-serif text-[1.75rem] font-normal italic text-c-ink">
+                <span className="px-1">{cat}</span>
+              </h3>
+            )}
+            <ul>
+              {rows.map((r) => (
+                <li key={r.id} className="grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 border-b border-c-rule py-4">
+                  <span className="serif text-lg text-c-brown" title={`#${r.rank} in ${r.category}`}>
+                    {r.rank}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-serif text-[1.5rem] leading-tight">
+                      {r.website ? (
+                        <a className="link group" href={r.website} target="_blank" rel="noopener noreferrer">
+                          {r.name}
+                          <FiArrowUpRight aria-hidden className="ml-1 inline text-base opacity-0 transition-opacity group-hover:opacity-60 group-focus-visible:opacity-60" />
+                        </a>
+                      ) : (
+                        r.name
+                      )}
+                    </span>
+                    <span className="mt-1 block text-[0.9375rem] leading-snug text-c-sub">
+                      {[
+                        [r.neighborhood, cityLabel(r)].filter(Boolean).join(', '),
+                        r.country !== 'United States' && r.country,
+                        !cat && r.category,
+                        r.cuisines.slice(0, 2).join(', '),
+                        PRICE_LABEL[r.price],
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </span>
+                  <span className="font-serif text-[1.5rem] leading-tight tabular-nums">{r.score.toFixed(1)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {results.length === 0 && <p className="serif mt-10 text-center text-xl text-c-sub">Nothing matches yet. Try fewer filters.</p>}
+
         {shown < results.length && (
-          <button type="button" onClick={() => setShown((n) => n + PAGE * 2)} className="btn mt-8 bg-espresso text-cream hover:bg-olive">
-            Show more ({results.length - shown} left)
-          </button>
+          <div className="mt-10 text-center">
+            <button type="button" onClick={() => setShown((n) => n + PAGE * 2)} className="btn bg-c-ink text-c-sheet hover:bg-c-brown">
+              Show more <span className="opacity-70">({results.length - shown})</span>
+            </button>
+          </div>
         )}
       </div>
     </section>
   );
 }
 
-function Select({ label, value, onChange, options, cls, all = true }) {
+function Select({ label, value, onChange, options }) {
   return (
-    <label>
-      <span className="sr-only">{label}</span>
-      <select value={value} onChange={onChange} className={cls}>
-        {all && <option value="">{`${label}: all`}</option>}
+    <label className="block">
+      <span className="block text-[0.8125rem] font-medium text-c-sub">{label}</span>
+      <select value={value} onChange={onChange} className="c-field">
+        <option value="">All</option>
         {options.map((o) => {
           const { value: v, label: l } = typeof o === 'object' ? o : { value: o, label: o };
           return (

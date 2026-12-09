@@ -1,124 +1,172 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { PRICE_LABEL, categories, cities, drawRecommendation, place, topRated } from './data.js';
+import { PRICE_LABEL, austinCafes, categories, cities, drawRecommendation, topRated } from './data.js';
+import { item, list } from './Sheet.jsx';
 
 const score = (s) => s.toFixed(1);
+const where = (r) => [r.neighborhood, r.region ? `${r.city}, ${r.region}` : r.city].filter(Boolean).join(', ');
 
-// Menu board: highest-rated places per category, set like a café menu.
+// One menu line: rank, name, dotted leader, score; details beneath.
+export function MenuLine({ r, rank = r.rank, details }) {
+  return (
+    <>
+      <div className="flex items-baseline">
+        <span className="serif w-9 shrink-0 text-lg text-c-brown">{rank}</span>
+        <span className="font-serif text-[1.5rem] leading-tight">{r.name}</span>
+        <span aria-hidden className="c-leader" />
+        <span className="font-serif text-[1.5rem] leading-tight tabular-nums">{score(r.score)}</span>
+      </div>
+      <p className="pl-9 text-[0.9375rem] leading-snug text-c-sub">{details}</p>
+    </>
+  );
+}
+
+// Menu board: highest-rated places per category.
 export function MenuPanel() {
   const [cat, setCat] = useState(categories[0]);
-  const list = topRated(cat, 10);
   return (
     <div>
-      <div role="tablist" aria-label="Category" className="-mx-1 mb-6 flex flex-wrap gap-1">
+      <div role="tablist" aria-label="Category" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
         {categories.map((c) => (
           <button
             key={c}
             role="tab"
             aria-selected={c === cat}
             onClick={() => setCat(c)}
-            className={`rounded-full px-3.5 py-2 text-sm transition-colors ${c === cat ? 'bg-espresso text-cream' : 'hover:bg-espresso/5'}`}
+            className={`min-h-[44px] border-b transition-colors ${
+              c === cat ? 'serif border-c-brown text-[1.2rem] text-c-ink' : 'border-transparent text-[0.9375rem] text-c-sub hover:text-c-ink'
+            }`}
           >
             {c}
           </button>
         ))}
       </div>
-      <ol role="tabpanel" aria-label={`Top ${cat}`} className="space-y-4">
-        {list.map((r) => (
-          <li key={r.id}>
-            <div className="flex items-baseline gap-2">
-              <span className="w-6 shrink-0 text-sm tabular-nums text-olive">{r.rank}</span>
-              <span className="font-display text-lg font-semibold tracking-[-0.015em]">{r.name}</span>
-              <span aria-hidden className="mx-1 flex-1 translate-y-[-0.3em] border-b border-dotted border-espresso/30" />
-              <span className="tabular-nums">{score(r.score)}</span>
-            </div>
-            <p className="pl-8 text-sm text-espresso/70">
-              {[r.cuisines.slice(0, 2).join(', '), place(r)].filter(Boolean).join(' · ')}
-            </p>
-          </li>
+      <motion.ol
+        key={cat}
+        role="tabpanel"
+        aria-label={`Top ${cat}`}
+        variants={list}
+        initial="hidden"
+        animate="show"
+        className="mt-8 space-y-5"
+      >
+        {topRated(cat, 10).map((r) => (
+          <motion.li key={r.id} variants={item}>
+            <MenuLine r={r} details={[r.cuisines.slice(0, 2).join(', '), where(r)].filter(Boolean).join(' · ')} />
+          </motion.li>
         ))}
-      </ol>
-      <p className="mt-8 text-xs text-espresso/60">Scores are my Beli ratings out of 10.</p>
+      </motion.ol>
     </div>
   );
 }
 
-// Recommendation jar: one random place scored 8 or higher.
+// Recommendation jar: one slip, drawn from places scored 8 or higher.
 export function JarPanel() {
   const [pick, setPick] = useState(() => drawRecommendation());
   return (
-    <div>
+    <div className="text-center">
       <AnimatePresence mode="wait">
         <motion.article
           key={pick.id}
-          initial={{ opacity: 0, y: 16, rotate: -1.5 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          exit={{ opacity: 0, y: -12, rotate: 1 }}
+          initial={{ opacity: 0, y: 18, rotate: -2 }}
+          animate={{ opacity: 1, y: 0, rotate: -0.6 }}
+          exit={{ opacity: 0, y: -14, rotate: 1.5 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-sm bg-paper p-7 shadow-[0_1px_0_rgba(0,0,0,0.04),0_18px_40px_-24px_rgba(43,33,27,0.45)]"
+          className="mx-auto max-w-[24rem] bg-c-paper px-8 py-10 shadow-[0_1px_0_rgba(46,58,47,0.06),0_22px_40px_-28px_rgba(43,33,27,0.55)]"
+          style={{
+            WebkitMaskImage: 'radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) 0 0 / 12px 100% repeat-x',
+            maskImage: 'radial-gradient(circle at 6px 0, transparent 4px, #000 4.5px) 0 0 / 12px 100% repeat-x',
+          }}
           aria-live="polite"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-olive">{pick.category}</p>
-          <h3 className="mt-2 text-3xl">{pick.name}</h3>
-          <p className="mt-2 text-espresso/75">{place(pick)}</p>
-          <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-espresso/10 pt-5 text-sm">
-            <div>
-              <dt className="text-espresso/60">My score</dt>
-              <dd className="font-display text-2xl font-semibold tabular-nums">{score(pick.score)}</dd>
-            </div>
-            <div>
-              <dt className="text-espresso/60">Price</dt>
-              <dd className="font-display text-2xl font-semibold">{PRICE_LABEL[pick.price] ?? '—'}</dd>
-            </div>
-            <div>
-              <dt className="text-espresso/60">Rank</dt>
-              <dd className="font-display text-2xl font-semibold tabular-nums">#{pick.rank}</dd>
-            </div>
-          </dl>
-          {pick.cuisines.length > 0 && <p className="mt-5 text-sm text-espresso/75">{pick.cuisines.join(' · ')}</p>}
+          <p className="serif text-lg text-c-brown">Try</p>
+          <h3 className="mt-2 font-serif text-[2.5rem] font-normal leading-[1.05] tracking-[-0.01em]">{pick.name}</h3>
+          <p className="mt-3 text-c-sub">{where(pick)}</p>
+          <p className="mt-6 text-[0.9375rem] text-c-sub">
+            {[pick.category, pick.cuisines.slice(0, 2).join(', '), PRICE_LABEL[pick.price]].filter(Boolean).join(' · ')}
+          </p>
+          <p className="mt-6 font-serif text-xl">
+            {score(pick.score)} <span className="serif text-base text-c-sub">from me, #{pick.rank} in {pick.category}</span>
+          </p>
           {pick.website && (
-            <a className="link mt-5 inline-flex items-center gap-1 text-sm font-medium" href={pick.website} target="_blank" rel="noopener noreferrer">
-              Website <FiArrowUpRight aria-hidden />
+            <a className="link mt-6 inline-flex items-center gap-1 text-[0.9375rem] text-c-ink" href={pick.website} target="_blank" rel="noopener noreferrer">
+              Visit their website <FiArrowUpRight aria-hidden />
             </a>
           )}
         </motion.article>
       </AnimatePresence>
-      <button type="button" className="btn mt-6 bg-espresso text-cream hover:bg-olive" onClick={() => setPick(drawRecommendation(pick.id))}>
+      <button type="button" className="btn mt-8 bg-c-ink text-c-sheet hover:bg-c-brown" onClick={() => setPick(drawRecommendation(pick.id))}>
         Draw another
       </button>
     </div>
   );
 }
 
-// Wall map: where the places are, by country and city.
+// Wall map: places by country, then city.
 export function MapPanel() {
   const byCountry = new Map();
   for (const c of cities) {
     if (!byCountry.has(c.country)) byCountry.set(c.country, []);
     byCountry.get(c.country).push(c);
   }
-  const groups = [...byCountry.entries()].sort(
-    (a, b) => b[1].reduce((n, c) => n + c.count, 0) - a[1].reduce((n, c) => n + c.count, 0),
-  );
+  const total = (l) => l.reduce((n, c) => n + c.count, 0);
+  const groups = [...byCountry.entries()].sort((a, b) => total(b[1]) - total(a[1]));
   return (
-    <div className="space-y-8">
-      {groups.map(([country, list]) => (
-        <section key={country}>
-          <h3 className="flex items-baseline justify-between border-b border-espresso/15 pb-2 text-xl">
+    <motion.div variants={list} initial="hidden" animate="show" className="space-y-10">
+      {groups.map(([country, cs]) => (
+        <motion.section key={country} variants={item}>
+          <h3 className="flex items-baseline border-b border-c-rule pb-2 font-serif text-[1.75rem] font-normal tracking-[-0.01em]">
             {country}
-            <span className="text-sm font-normal tabular-nums text-espresso/60">{list.reduce((n, c) => n + c.count, 0)}</span>
+            <span className="serif ml-auto text-lg text-c-sub">{total(cs)}</span>
           </h3>
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm">
-            {list.map((c) => (
-              <li key={`${c.city}${c.region}`} className="flex justify-between gap-3">
+          <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+            {cs.map((c) => (
+              <li key={`${c.city}${c.region}`} className="flex items-baseline text-[0.9375rem]">
                 <span>{c.region ? `${c.city}, ${c.region}` : c.city}</span>
-                <span className="tabular-nums text-espresso/60">{c.count}</span>
+                <span aria-hidden className="c-leader" />
+                <span className="tabular-nums text-c-sub">{c.count}</span>
               </li>
             ))}
           </ul>
-        </section>
+        </motion.section>
       ))}
-    </div>
+    </motion.div>
+  );
+}
+
+// Café passport: a stamp for each Austin coffee place I have ranked.
+const INKS = ['var(--c-ink)', 'var(--c-brown)', '#47607e'];
+const tilt = (i) => (((i * 37) % 11) - 5) * 0.55;
+
+export function PassportPanel() {
+  return (
+    <motion.ol
+      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.25 } } }}
+      initial="hidden"
+      animate="show"
+      className="grid grid-cols-1 gap-x-5 gap-y-6 min-[420px]:grid-cols-2"
+    >
+      {austinCafes.map((r, i) => {
+        const ink = INKS[i % INKS.length];
+        return (
+          <motion.li
+            key={r.id}
+            variants={{
+              hidden: { opacity: 0, scale: 1.18, rotate: tilt(i) - 4 },
+              show: { opacity: 1, scale: 1, rotate: tilt(i), transition: { duration: 0.35, ease: [0.3, 1.4, 0.5, 1] } },
+            }}
+            className="relative flex min-h-[9.5rem] flex-col items-center justify-center rounded-[14px] border-[1.5px] px-4 py-5 text-center"
+            style={{ color: ink, borderColor: ink }}
+          >
+            <span aria-hidden className="pointer-events-none absolute inset-[5px] rounded-[10px] border border-dashed opacity-50" style={{ borderColor: ink }} />
+            <span className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em]">No. {i + 1}</span>
+            <span className="mt-1.5 font-serif text-[1.3rem] leading-tight">{r.name}</span>
+            {r.neighborhood && <span className="mt-1 text-[0.875rem] opacity-80">{r.neighborhood}</span>}
+            <span className="serif mt-2 text-lg">{score(r.score)}</span>
+          </motion.li>
+        );
+      })}
+    </motion.ol>
   );
 }

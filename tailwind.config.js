@@ -10,6 +10,7 @@ export default {
         [
           'ivory', 'paper', 'stone', 'rule', 'charcoal', 'graphite', 'muted', 'blue',
           'blue-soft', 'night', 'night-muted', 'cream', 'oak', 'walnut', 'sage', 'olive', 'espresso',
+          'c-paper', 'c-sheet', 'c-ink', 'c-sub', 'c-brown', 'c-rule',
         ].map((n) => [n, v(n)]),
       ),
       fontFamily: {

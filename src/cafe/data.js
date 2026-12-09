@@ -2,7 +2,7 @@
 // do not edit it by hand.
 import data from '../data/cafe/restaurants.json';
 
-export const { restaurants, cities, categories, exportedOn } = data;
+export const { restaurants, cities, categories } = data;
 
 export const PRICE_LABEL = { 1: '$', 2: '$$', 3: '$$$', 4: '$$$$' };
 
@@ -56,3 +56,6 @@ export function filterRestaurants(f) {
   }[f.sort];
   return list.sort(by);
 }
+
+// Café passport: every ranked coffee and tea place in Austin, best first.
+export const austinCafes = restaurants.filter((r) => r.category === 'Coffee & Tea' && r.city === 'Austin' && r.region === 'TX');

@@ -32,7 +32,7 @@ export default function SiteHeader({ tone = 'portfolio' }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out ${hidden ? '-translate-y-full' : ''}`}
     >
-      <div className={`wrap flex h-16 items-center justify-between text-sm ${cafe ? 'text-espresso' : 'text-charcoal'}`}>
+      <div className={`wrap flex h-16 items-center justify-between text-sm ${cafe ? 'text-c-ink' : 'text-charcoal'}`}>
         <Link to="/" className="font-display text-[15px] font-semibold tracking-[-0.02em]" onClick={(e) => { if (onHome) { e.preventDefault(); scrollToId('hero', { offset: 0 }); } }}>
           {profile.name}
         </Link>
@@ -57,7 +57,7 @@ export default function SiteHeader({ tone = 'portfolio' }) {
               </li>
             ))}
             <li>
-              <a className={`btn min-h-0 px-4 py-2 text-[13px] ${cafe ? 'bg-espresso text-cream hover:bg-olive' : 'btn-solid'}`} href={profile.resume} target="_blank" rel="noopener noreferrer">
+              <a className={`btn min-h-0 px-4 py-2 text-[13px] ${cafe ? 'bg-c-ink text-c-sheet hover:bg-c-brown' : 'btn-solid'}`} href={profile.resume} target="_blank" rel="noopener noreferrer">
                 Resume
               </a>
             </li>

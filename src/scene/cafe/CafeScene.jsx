@@ -7,7 +7,7 @@ import { cityMap, menuBoard, oakFloor, softDot } from './textures.js';
 // A cutaway café diorama, about 8 x 6 m: back and left walls, open to the
 // front and right like an architectural section model.
 //
-// Interactive objects call onSelect(id): 'menu', 'map', 'jar', 'directory', 'door'.
+// Interactive objects call onSelect(id): 'menu', 'map', 'jar', 'passport', 'directory', 'door'.
 
 const box = new THREE.BoxGeometry(1, 1, 1);
 const cyl = new THREE.CylinderGeometry(0.5, 0.5, 1, 32);
@@ -37,6 +37,8 @@ const M = {
     depthWrite: false,
   }),
   paper: new THREE.MeshStandardMaterial({ color: '#f6efe2', roughness: 0.9 }),
+  passport: new THREE.MeshStandardMaterial({ color: '#2e3a2f', roughness: 0.7 }),
+  brass: new THREE.MeshStandardMaterial({ color: '#c8a66a', roughness: 0.35, metalness: 0.6 }),
   bulb: new THREE.MeshStandardMaterial({ color: '#fff2d6', emissive: '#ffd9a0', emissiveIntensity: 2.2 }),
   // Invisible ceiling: casts shadow so sunlight enters only through the window.
   shadowOnly: new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
@@ -55,6 +57,7 @@ const POSES = {
   menu: [[2.1, 2.0, 1.6], [2.1, 2.1, -3]],
   map: [[-2.3, 1.9, 1.5], [-2.3, 1.9, -3]],
   jar: [[1.9, 1.75, 0.1], [0.95, 1.1, -2.5]],
+  passport: [[2.8, 1.7, -0.7], [2.5, 1.05, -2.3]],
   directory: [[0.9, 1.9, 4.2], [-0.7, 0.7, 1.5]],
   door: [[0.6, 1.7, 2.4], [-4, 1.2, 1.85]],
 };
@@ -345,6 +348,15 @@ function Room({ onSelect, still, menuTex, mapTex, floorTex }) {
           </group>
         </Hotspot>
 
+        {/* Café passport */}
+        <Hotspot id="passport" label="Café passport: Austin" onSelect={onSelect} labelAt={[0.4, 1.45, 0.18]} still={still}>
+          <group position={[0.4, 1.055, 0.18]} rotation={[0, 0.35, 0]}>
+            <B p={[0, 0.011, 0]} s={[0.16, 0.022, 0.22]} m={M.passport} />
+            <mesh geometry={cyl} material={M.brass} position={[0, 0.0225, -0.01]} scale={[0.05, 0.002, 0.05]} />
+            <B p={[0, 0.0225, 0.06]} s={[0.08, 0.002, 0.008]} m={M.brass} cast={false} />
+          </group>
+        </Hotspot>
+
         {/* Mug with steam */}
         <group position={[0.1, 1.05, 0.22]}>
           <C p={[0, 0.06, 0]} s={[0.09, 0.12, 0.09]} m={M.ceramic} />
@@ -491,7 +503,7 @@ function Rig({ focus, still, panelOpen }) {
     // Otherwise sit the overview slightly low so the title has clear wall.
     const want = panelOpen && aspect > 1.1 ? Math.min(size.width * 0.22, 280) : 0;
     shift.current = THREE.MathUtils.damp(shift.current, want, lambda, dt);
-    const drop = !focus && aspect > 1.1 ? -size.height * 0.06 : 0;
+    const drop = !focus && aspect > 1.1 ? -size.height * 0.1 : 0;
     camera.setViewOffset(size.width, size.height, shift.current, drop, size.width, size.height);
     camera.updateProjectionMatrix();
   });

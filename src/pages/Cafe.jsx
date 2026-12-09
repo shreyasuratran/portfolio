@@ -4,8 +4,9 @@ import SiteFooter from '../components/SiteFooter.jsx';
 import SkipLink from '../components/SkipLink.jsx';
 import Sheet from '../cafe/Sheet.jsx';
 import Directory from '../cafe/Directory.jsx';
-import { JarPanel, MapPanel, MenuPanel } from '../cafe/panels.jsx';
-import { cities, exportedOn, stats, topRated } from '../cafe/data.js';
+import { JarPanel, MapPanel, MenuPanel, PassportPanel } from '../cafe/panels.jsx';
+import { Lockup } from '../cafe/Wordmark.jsx';
+import { austinCafes, cities, stats, topRated } from '../cafe/data.js';
 import { scrollToId } from '../app/scrollTo.js';
 import useReducedMotion from '../hooks/useReducedMotion.js';
 import useWebGL from '../hooks/useWebGL.js';
@@ -15,12 +16,13 @@ const CafeScene = lazy(() => import('../scene/cafe/CafeScene.jsx'));
 
 const menuItems = topRated('Restaurants', 6);
 
-// Objects in the room. Each one is also a plain button below the scene.
+// Objects in the room. Each one is also a plain button over the scene.
 const OBJECTS = [
-  { id: 'menu', label: 'Menu board', title: 'Menu board', kicker: 'Highest rated', Panel: MenuPanel },
+  { id: 'menu', label: 'Menu board', title: 'The menu', subtitle: 'The highest rated, by category', Panel: MenuPanel },
   { id: 'directory', label: 'Table menu' },
-  { id: 'jar', label: 'Recommendation jar', title: 'Recommendation jar', kicker: 'Something I would go back to', Panel: JarPanel },
-  { id: 'map', label: 'Wall map', title: 'Wall map', kicker: `${stats.cities} cities, ${stats.countries} countries`, Panel: MapPanel },
+  { id: 'passport', label: 'Passport', title: 'Austin café passport', subtitle: `${austinCafes.length} coffee shops, best first`, Panel: PassportPanel },
+  { id: 'jar', label: 'Recommendation jar', title: 'From the jar', subtitle: 'Somewhere I would go back to', Panel: JarPanel },
+  { id: 'map', label: 'Wall map', title: 'Where I’ve eaten', subtitle: `${stats.cities} cities in ${stats.countries} countries`, Panel: MapPanel },
   { id: 'door', label: 'Front door' },
 ];
 
@@ -70,7 +72,7 @@ export default function Cafe() {
   const active = OBJECTS.find((o) => o.id === panel);
 
   return (
-    <div className="bg-cream text-espresso">
+    <div className="cafe-root bg-c-paper text-c-ink">
       <SkipLink />
       <SiteHeader tone="cafe" />
       <main id="main" tabIndex={-1} className="outline-none">
@@ -91,45 +93,53 @@ export default function Cafe() {
             )}
           </div>
 
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-gradient-to-b from-[#e9dfcd] via-[#e9dfcd]/70 to-transparent" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[52%] bg-gradient-to-b from-[#e9dfcd] from-30% via-[#e9dfcd]/80 to-transparent" />
           <div className="pointer-events-none relative flex h-full flex-col justify-between pb-6 pt-24">
             <div className="wrap">
-              <h1 id="cafe-title" className="serif text-[clamp(3rem,7vw,6rem)] leading-[0.95]">
-                Shreya&apos;s Café
+              <h1 id="cafe-title">
+                <Lockup />
               </h1>
-              <p className="mt-3 max-w-[24rem] text-[15px] text-espresso/80">
-                {stats.places} places I have ranked on Beli, across {stats.cities} cities in {stats.countries} countries.
-                {webgl && ' Click around the room.'}
+              <p className="serif mt-5 max-w-[22rem] text-[1.35rem] leading-snug text-c-ink">
+                Good food, new places, and an ongoing list of favorites.
+              </p>
+              <p className="mt-2 text-[0.9375rem] text-c-sub">
+                {stats.places} places across {stats.cities} cities.
               </p>
             </div>
 
             <div className="wrap">
-              <ul aria-label="Things in the café" className="pointer-events-auto flex flex-wrap gap-2">
-                {OBJECTS.map((o) => (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      onClick={() => select(o.id)}
-                      className="btn min-h-[44px] bg-cream px-4 py-2 text-sm shadow-[0_1px_0_rgba(43,33,27,0.08),0_10px_30px_-18px_rgba(43,33,27,0.6)] hover:bg-espresso hover:text-cream"
-                    >
-                      {o.label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <nav
+                aria-labelledby="cafe-objects"
+                className="pointer-events-auto relative inline-block max-w-full bg-c-sheet px-6 pb-3 pt-4 shadow-[0_18px_40px_-30px_rgba(43,33,27,0.7)]"
+              >
+                <span aria-hidden className="pointer-events-none absolute inset-[5px] border border-c-rule" />
+                <h2 id="cafe-objects" className="serif text-[1.05rem] font-normal tracking-normal text-c-brown">
+                  {webgl ? 'Look around, or pick something' : 'In the café'}
+                </h2>
+                <ul className="flex flex-wrap items-center gap-x-5 text-c-ink sm:gap-x-1">
+                  {OBJECTS.map((o, i) => (
+                    <li key={o.id} className="flex items-center">
+                      {i > 0 && (
+                        <span aria-hidden className="hidden px-1 text-c-sub sm:inline">
+                          ·
+                        </span>
+                      )}
+                      <button type="button" onClick={() => select(o.id)} className="link min-h-[44px] font-serif text-[1.2rem]">
+                        {o.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
           </div>
         </section>
 
         <Directory />
       </main>
-      <p className="wrap bg-paper pb-2 text-sm text-espresso/60">
-        Ratings and rankings are mine, exported from Beli on{' '}
-        {new Date(`${exportedOn}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.
-      </p>
-      <SiteFooter className="bg-paper text-espresso/60" />
+      <SiteFooter className="bg-c-paper text-c-sub" />
 
-      <Sheet open={!!active?.Panel} onClose={close} title={active?.title} kicker={active?.kicker}>
+      <Sheet open={!!active?.Panel} onClose={close} title={active?.title} subtitle={active?.subtitle}>
         {active?.Panel && <active.Panel />}
       </Sheet>
     </div>

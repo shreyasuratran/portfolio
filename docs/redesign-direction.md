@@ -41,12 +41,21 @@ casts the shadow), so the light patch on the floor is real and drifts slowly.
 | Recommendation jar | Random place scored 8+ | Built |
 | Wall map | Places by city and country | Built |
 | Front door | Back to the portfolio | Built |
-| Café passport | Austin coffee places (30 ranked) | Data exists; not built |
+| Café passport | Austin coffee places (30 ranked) | Built |
 | Chef's specials | Favorite dishes | Waiting on caption review |
 | Recipe book | None | Not built: no content |
 
 Every object is also a plain button, and the directory is ordinary HTML below
 the scene, so nothing requires the 3D view.
+
+## Café typography
+
+Instrument Serif (upright for names and titles, italic for asides) with Inter
+for details. Warm ivory paper, deep muted green ink (`--c-ink`), brown
+accents (`--c-brown`), hairline rules. Wordmark: italic "Shreya's" over a
+spaced "CAFÉ" between rules, plus a round seal for panel headers. Rankings
+use menu lines: rank, name, dotted leader, score. The passport sets each
+Austin coffee shop as an ink stamp.
 
 ## Beli data
 
@@ -86,4 +95,4 @@ the scene, so nothing requires the 3D view.
 2. Caption review, then whether to publish notes and favorite dishes.
 3. Whether low scores (24 places under 4.0) appear in the public directory.
 4. Contact form provider (needs your Formspree account).
-5. Links for Branchboard, sift, and the Allconnect redesign.
+5. Links for Branchboard and sift (side projects; none shown until real URLs exist).
